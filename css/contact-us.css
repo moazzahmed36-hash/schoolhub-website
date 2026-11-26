@@ -1,0 +1,189 @@
+/* ==========================================
+   1. GLOBAL STYLES & FONTS
+   ========================================== */
+
+
+/* ==========================================
+   3. HERO SECTION (With Optional Photo Banner Layout)
+   ========================================== */
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 24px 48px 24px;
+    /* Optional background photo with color overlay standard */
+    background-image: linear-gradient(to bottom, rgba(10, 74, 65, 0.85), rgba(10, 74, 65, 0.95)), url('../image/school-building.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.badge {
+    display: inline-block;
+    background-color: #00bfa5; /* Mint Teal Badge */
+    color: #0A4A41;
+    padding: 6px 16px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.hero h1 {
+    font-size: 40px;
+    font-weight: 400;
+    color: #ffffff;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.hero p {
+    color: #e2e8f0;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* ==========================================
+   4. CONTACT CARDS SECTION
+   ========================================== */
+.contact-cards {
+    max-width: 1200px;
+    margin: -40px auto 0 auto; /* Pulls cards slightly into the hero header */
+    padding: 0 24px;
+    position: relative;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.contact-cards .card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact-cards .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 191, 165, 0.2);
+}
+
+.contact-cards .card .icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background-color: #e0faf5; /* light mint teal container */
+    color: #0A4A41;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 20px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.contact-cards .card:hover .icon {
+    background-color: #0A4A41;
+    color: #ffffff;
+}
+
+.contact-cards .card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.contact-cards .card p {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+
+.contact-cards .card span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #00bfa5;
+    word-break: break-all;
+}
+
+.contact-cards .card:nth-child(even) span {
+    color: #0A4A41; /* alternative highlight for variety */
+}
+
+/* ==========================================
+   5. SOCIAL COMMUNITY INTERFACE
+   ========================================== */
+.social {
+    max-width: 650px;
+    margin: 64px auto;
+    text-align: center;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 48px 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.social h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.social p {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 300;
+    margin-bottom: 24px;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.social-icons a {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0A4A41;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.social-icons a:hover {
+    color: #00bfa5;
+    border-color: #00bfa5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 191, 165, 0.2);
+}
+
+
+.hero h1 { font-family: 'Playfair Display', serif; }
+.contact-cards .card { cursor: pointer; }
+.contact-cards .card h3, .social h2 { font-family: 'Playfair Display', serif; }
+@media (max-width: 640px) { .hero h1 { font-size: 30px; } .hero { min-height: 320px; } }

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In · SchoolHub</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    "primary": "#00322b",
+                    "mint-accent": "#00BFA5"
+                }
+            }
+        }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght=0,400;0,700;1,400&family=Work+Sans:wght@300;400;500;600;700&display=swap');
+    body { font-family: 'Work Sans', sans-serif; }
+    h2, .font-serif { font-family: 'Playfair Display', serif; }
+  </style>
+</head>
+
+<!-- Removed p-4 from body so the footer can go full width edge-to-edge -->
+<body class="bg-slate-50 text-slate-600 antialiased min-h-screen flex flex-col justify-between items-center">
+
+  <!-- Main Workspace Center Alignment with padding added here instead -->
+  <div class="flex-grow flex items-center justify-center w-full py-12 px-4">
+    <div class="w-full max-w-md bg-white rounded-2xl border border-slate-100 shadow-xl p-8 sm:p-10 relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0A4A41] to-[#00bfa5]"></div>
+      
+      <div class="mb-8 text-center sm:text-center">
+        <a href="./home.html" class="inline-block text-2xl font-bold tracking-tight text-[#0A4A41] font-serif mb-4">
+          SchoolHub
+        </a>
+        <h2 class="text-3xl font-normal text-slate-900 tracking-tight mb-2">Welcome back</h2>
+       
+      </div>
+
+      <form id="loginForm" class="space-y-5" novalidate>
+        <div class="space-y-1.5">
+          <label for="emailInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500">Email Address</label>
+          <div class="relative group">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#00bfa5] transition-colors">
+              <i class="fa-regular fa-envelope text-sm"></i>
+            </div>
+            <input type="email" id="emailInput" placeholder="parent@example.com" required class="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200/80 rounded-xl text-sm text-slate-800 placeholder-slate-400 outline-none focus:bg-white focus:border-[#00bfa5] focus:ring-4 focus:ring-[#00bfa5]/10 transition-all">
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="passwordInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500">Password</label>
+          <div class="relative group">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#00bfa5] transition-colors">
+              <i class="fa-solid fa-lock text-sm"></i>
+            </div>
+            <input type="password" id="passwordInput" placeholder="Enter your password" required class="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200/80 rounded-xl text-sm text-slate-800 placeholder-slate-400 outline-none focus:bg-white focus:border-[#00bfa5] focus:ring-4 focus:ring-[#00bfa5]/10 transition-all">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs font-medium pt-1">
+          <label class="flex items-center gap-2 cursor-pointer select-none text-slate-500 hover:text-slate-700">
+            <input type="checkbox" id="rememberMe" class="w-4 h-4 rounded border-slate-300 text-[#00bfa5] focus:ring-[#00bfa5] cursor-pointer">
+            <span>Remember me</span>
+          </label>
+          <a href="./reset-password.html" class="text-[#0A4A41] hover:text-[#00bfa5] hover:underline transition">Forgot Password?</a>
+        </div>
+ <p class="text-slate-400 font-light text-sm  sm:text-center">
+          Don't have an account? 
+          <a href="./sign.html" class="text-[#00bfa5] hover:text-[#00a892] font-semibold transition">Sign up</a>
+        </p>
+        <div class="pt-2">
+          <button type="submit" class="w-full bg-[#006b5c] text-white py-4 rounded-lg text-xs font-semibold uppercase tracking-widest hover:bg-[#0a4a41] shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95">
+            Log In
+          </button>
+        </div>
+
+        <div class="text-center text-[11px] text-slate-400/90 leading-relaxed pt-2 border-t border-slate-100">
+          <p>By continuing you agree to our <a href="#" class="text-slate-500 hover:text-[#00bfa5] underline transition">Terms of service</a> and <a href="#" class="text-slate-500 hover:text-[#00bfa5] underline transition">Privacy Policy</a></p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Page Structural Footer Layer perfectly stretching edge-to-edge -->
+  <footer class="w-full py-8 bg-primary text-white/50 text-xs mt-auto z-10 border-t border-slate-800">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4 px-6 md:px-16 max-w-[1340px] mx-auto w-full">
+          <p>© 2026 SchoolHub Management Portal. Encryption Enabled.</p>
+          <div class="flex gap-6 font-medium">
+              <a class="hover:text-mint-accent transition-colors" href="#">Security Parameters</a>
+              <a class="hover:text-mint-accent transition-colors" href="#">System Status</a>
+          </div>
+      </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var form = document.getElementById('loginForm');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = document.getElementById('emailInput').value.trim();
+        var password = document.getElementById('passwordInput').value;
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          alert('Please enter a valid email address.');
+          return;
+        }
+        if (password.length < 6) {
+          alert('Password must be at least 6 characters.');
+          return;
+        }
+
+        // Front-end demo login: remember the session locally and go home.
+        // Replace this with a real POST to the backend auth endpoint later.
+        localStorage.setItem('schoolhub_user', JSON.stringify({ email: email }));
+        window.location.href = './home.html';
+      });
+    })();
+  </script>
+
+</body>
+</html>

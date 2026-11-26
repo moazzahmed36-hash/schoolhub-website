@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Details | SchoolHub</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Tailwind moved to <head> so classes are applied before first paint -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="./css/details.css">
+
+    <!-- Mobile menu button/panel styles (self-contained, doesn't depend on style.css) -->
+    <style>
+        .mobile-nav-panel {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.3s ease, opacity 0.25s ease, padding 0.3s ease;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        .mobile-nav-panel.open {
+            max-height: 400px;
+            opacity: 1;
+            padding-top: 1rem;
+            padding-bottom: 1.5rem;
+        }
+
+        #menuToggle:focus-visible {
+            outline: 2px solid #00bfa5;
+            outline-offset: 2px;
+        }
+
+        /* Scoped to below the lg breakpoint so it never fights with Tailwind's lg:hidden */
+        @media (max-width: 1023.98px) {
+            #menuToggle {
+                width: 40px;
+                height: 40px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 9999px;
+                transition: background-color 0.2s ease;
+            }
+
+            #menuToggle:hover {
+                background-color: rgba(10, 74, 65, 0.08);
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ============================= -->
+    <!-- HEADER / NAVIGATION           -->
+    <!-- ============================= -->
+    <header id="main-header"
+        class="fixed top-0 left-0 w-full z-50 bg-white shadow-sm border-b border-slate-200/60 transition-all duration-300">
+        <div class="w-full px-4 sm:px-12 h-[72px] flex items-center justify-between relative">
+            <a href="./home.html"
+                class="text-2xl font-bold tracking-tight text-[#0A4A41] font-serif transition-colors flex items-center gap-2">SchoolHub
+                <i class="fa-solid fa-graduation-cap text-base text-[#00bfa5]"></i></a>
+
+            <!-- Desktop nav -->
+            <nav
+                class="hidden lg:flex items-center gap-10 text-slate-600 text-sm font-semibold tracking-wide transition-colors">
+                <a href="./home.html" class="hover:text-[#0A4A41] transition pb-1">Home</a>
+                <a href="./schools.html" class="hover:text-[#0A4A41] transition pb-1">Schools</a>
+                <a href="./compare.html" class="hover:text-[#0A4A41] transition pb-1">Compare</a>
+                <a href="./about.html" class="hover:text-[#0A4A41] transition pb-1">About Us</a>
+                <a href="./contact-us.html" class="hover:text-[#0A4A41] transition pb-1">Contact Us</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="./profile.html"
+                    class="w-9 h-9 rounded-full bg-[#0A4A41] text-white flex items-center justify-center text-sm font-bold shadow-sm hover:bg-[#00bfa5] transition-colors"
+                    title="Profile"><i class="fa-solid fa-user"></i></a>
+                <a href="./login.html"
+                    class="hidden sm:inline-block text-sm font-semibold text-slate-600 hover:text-[#0A4A41] transition-colors">Login</a>
+                <a href="./sign.html"
+                    class="bg-[#00bfa5] hover:bg-[#0A4A41] text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full shadow-sm transition-all transform hover:-translate-y-0.5">Sign
+                    Up</a>
+                <button id="menuToggle" class="lg:hidden text-[#0A4A41] text-2xl focus:outline-none transition-colors"
+                    aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNavPanel" type="button">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Panel -->
+        <div id="mobileNavPanel"
+            class="mobile-nav-panel w-full px-6 border-t border-slate-100 lg:hidden transition-all bg-white">
+            <div class="flex flex-col space-y-4 text-sm font-medium text-slate-600">
+                <a href="./home.html" class="hover:text-[#0A4A41] transition">Home</a>
+                <a href="./schools.html" class="hover:text-[#0A4A41] transition">Schools</a>
+                <a href="./compare.html" class="hover:text-[#0A4A41] transition">Compare</a>
+                <a href="./about.html" class="hover:text-[#0A4A41] transition">About Us</a>
+                <a href="./contact-us.html" class="hover:text-[#0A4A41] transition">Contact Us</a>
+                <hr class="border-slate-100">
+                <a href="./login.html" class="text-slate-600 font-semibold pt-1">Login</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ============================= -->
+        <!-- HERO / COVER SECTION          -->
+        <!-- ============================= -->
+        <section class="hero" id="heroSection" aria-label="School cover">
+            <div class="hero-media">
+                <img id="coverImage" class="hero-img" src="" alt="" loading="lazy">
+                <div class="hero-overlay"></div>
+            </div>
+
+            <div class="container hero-content">
+                <div class="school-identity">
+                    <div class="school-logo skeleton" id="schoolLogoWrap">
+                        <img id="schoolLogo" src="" alt="" loading="lazy">
+                    </div>
+
+                    <div class="school-info">
+                        <div class="school-rating">
+                            <span class="stars" id="heroStars" aria-hidden="true"></span>
+                            <span class="reviews-count" id="heroReviewsCount">(0 Reviews)</span>
+                        </div>
+                        <h1 class="school-name" id="schoolName">&nbsp;</h1>
+                        <p class="school-address">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 21s-7-6.1-7-11a7 7 0 1 1 14 0c0 4.9-7 11-7 11z" />
+                                <circle cx="12" cy="10" r="2.5" />
+                            </svg>
+                            <span id="schoolAddress">&nbsp;</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="hero-contact-icons" id="heroContactIcons">
+                    <a href="#" class="circle-icon-btn" aria-label="Call school" data-contact="phone">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3A19.5 19.5 0 0 1 5 12.7 19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1.1.4 2.2.8 3.2a2 2 0 0 1-.4 2.1L8 10.5a16 16 0 0 0 5.5 5.5l1.5-1.4a2 2 0 0 1 2.1-.4c1 .4 2.1.7 3.2.8a2 2 0 0 1 1.7 2z" />
+                        </svg>
+                    </a>
+                    <a href="#" class="circle-icon-btn" aria-label="Visit website" data-contact="website">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z" />
+                        </svg>
+                    </a>
+                    <a href="#" class="circle-icon-btn" aria-label="Email school" data-contact="email">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="4" width="20" height="16" rx="2" />
+                            <path d="m22 6-10 7L2 6" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================= -->
+        <!-- TABS NAVIGATION               -->
+        <!-- ============================= -->
+        <nav class="tabs-nav-wrap" aria-label="School information sections">
+            <div class="container tabs-nav" id="tabsNav" role="tablist">
+                <button class="tab-btn active" role="tab" aria-selected="true" data-tab="overview"
+                    id="tab-overview">Overview</button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab="curriculum"
+                    id="tab-curriculum">Curriculum</button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab="stages" id="tab-stages">Educational
+                    Stages</button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab="fees" id="tab-fees">Fees</button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab="facilities"
+                    id="tab-facilities">Facilities</button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab="gallery"
+                    id="tab-gallery">Gallery</button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab="reviews"
+                    id="tab-reviews">Reviews</button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab="faq" id="tab-faq">FAQ</button>
+            </div>
+        </nav>
+
+        <!-- ============================= -->
+        <!-- PAGE BODY (TABS CONTENT)      -->
+        <!-- ============================= -->
+        <div class="container page-body">
+            <div class="page-grid">
+
+                <!-- ---------- LEFT / MAIN COLUMN ---------- -->
+                <div class="main-column">
+
+                    <!-- OVERVIEW TAB -->
+                    <section class="tab-panel active" id="panel-overview" role="tabpanel"
+                        aria-labelledby="tab-overview">
+                        <h2 class="section-heading reveal" id="overviewTitle">&nbsp;</h2>
+                        <p class="section-text reveal" id="overviewDescription">&nbsp;</p>
+
+                        <div class="stats-grid reveal" id="statsGrid" aria-label="School quick stats">
+                            <!-- Stat cards injected by JS -->
+                        </div>
+
+                        <h2 class="section-heading section-heading-spaced reveal">Campus Location</h2>
+                        <div class="location-row reveal">
+                            <p class="location-address" id="locationAddress">&nbsp;</p>
+                        </div>
+                        <div class="map-placeholder reveal" id="mapPlaceholder">
+                            <button class="btn btn-primary btn-map" type="button" id="visitCampusBtn">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 21s-7-6.1-7-11a7 7 0 1 1 14 0c0 4.9-7 11-7 11z" />
+                                    <circle cx="12" cy="10" r="2.5" />
+                                </svg>
+                                Visit Our Campus
+                            </button>
+                        </div>
+
+                        <h2 class="section-heading section-heading-spaced reveal">Campus Life</h2>
+                        <div class="campus-life-grid reveal" id="campusLifeGrid">
+                            <!-- Gallery thumbnails injected by JS -->
+                        </div>
+                    </section>
+
+                    <!-- CURRICULUM TAB -->
+                    <section class="tab-panel" id="panel-curriculum" role="tabpanel" aria-labelledby="tab-curriculum">
+                        <h2 class="section-heading">Curriculum</h2>
+                        <div class="placeholder-content" id="curriculumContent">
+                            <p class="section-text">Curriculum details will load here from
+                                <code>/api/schools/:id</code>.
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- EDUCATIONAL STAGES TAB -->
+                    <section class="tab-panel" id="panel-stages" role="tabpanel" aria-labelledby="tab-stages">
+                        <h2 class="section-heading">Educational Stages</h2>
+                        <div class="placeholder-content" id="stagesContent">
+                            <p class="section-text">Educational stage details will load here from
+                                <code>/api/schools/:id</code>.
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- FEES TAB -->
+                    <section class="tab-panel" id="panel-fees" role="tabpanel" aria-labelledby="tab-fees">
+                        <h2 class="section-heading">Fees</h2>
+                        <div class="placeholder-content" id="feesContent">
+                            <p class="section-text">Full fee breakdown will load here from
+                                <code>/api/schools/:id</code>.
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- FACILITIES TAB -->
+                    <section class="tab-panel" id="panel-facilities" role="tabpanel" aria-labelledby="tab-facilities">
+                        <h2 class="section-heading">Facilities</h2>
+                        <div class="placeholder-content" id="facilitiesContent">
+                            <p class="section-text">Facilities list will load here from <code>/api/schools/:id</code>.
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- GALLERY TAB -->
+                    <section class="tab-panel" id="panel-gallery" role="tabpanel" aria-labelledby="tab-gallery">
+                        <h2 class="section-heading">Gallery</h2>
+                        <div class="gallery-full-grid" id="galleryFullGrid">
+                            <!-- Full gallery injected by JS -->
+                        </div>
+                    </section>
+
+                    <!-- REVIEWS TAB -->
+                    <section class="tab-panel" id="panel-reviews" role="tabpanel" aria-labelledby="tab-reviews">
+                        <div class="reviews-header">
+                            <h2 class="section-heading">Reviews</h2>
+                            <button class="btn btn-primary" id="addReviewBtn" type="button">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 5v14M5 12h14" />
+                                </svg>
+                                Add Review
+                            </button>
+                        </div>
+
+                        <div class="reviews-summary" id="reviewsSummary">
+                            <!-- Summary injected by JS -->
+                        </div>
+
+                        <div class="reviews-list" id="reviewsList" aria-live="polite">
+                            <!-- Review cards injected by JS -->
+                        </div>
+
+                        <div class="reviews-loading" id="reviewsLoading">
+                            <span class="spinner" aria-hidden="true"></span>
+                            <span>Loading reviews…</span>
+                        </div>
+                    </section>
+
+                    <!-- FAQ TAB -->
+                    <section class="tab-panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq">
+                        <h2 class="section-heading">FAQ</h2>
+                        <div class="placeholder-content" id="faqContent">
+                            <p class="section-text">Frequently asked questions will load here from
+                                <code>/api/schools/:id</code>.
+                            </p>
+                        </div>
+                    </section>
+
+                </div>
+
+                <!-- ---------- RIGHT / SIDEBAR COLUMN ---------- -->
+                <aside class="sidebar-column">
+                    <div class="sidebar-card fees-card reveal" id="feesCard">
+                        <span class="fees-label">Tuition Fees</span>
+                        <p class="fees-amount"><span id="feesAmount">&nbsp;</span><span class="fees-period">/
+                                Year</span></p>
+
+                        <ul class="fees-perks" id="feesPerks">
+                            <!-- Perks injected by JS -->
+                        </ul>
+
+                        <button class="btn btn-primary btn-block" id="applyNowBtn" type="button">Apply Now</button>
+                        <button class="btn btn-outline btn-block" id="compareSchoolBtn" type="button">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M4 12h16M14 6l6 6-6 6" />
+                            </svg>
+                            Compare School
+                        </button>
+
+                        <p class="next-open-day" id="nextOpenDay">&nbsp;</p>
+                    </div>
+
+                    <div class="sidebar-card admissions-card reveal" id="admissionsCard">
+                        <span class="admissions-eyebrow">Admissions Office</span>
+                        <div class="admissions-person">
+                            <img id="admissionsPhoto" src="" alt="" loading="lazy" class="admissions-avatar">
+                            <div>
+                                <p class="admissions-name" id="admissionsName">&nbsp;</p>
+                                <p class="admissions-role" id="admissionsRole">&nbsp;</p>
+                            </div>
+                        </div>
+                        <a href="#" class="tour-link" id="bookTourLink">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" />
+                                <path d="M16 2v4M8 2v4M3 10h18" />
+                            </svg>
+                            Book a Private Tour
+                        </a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================= -->
+    <!-- FOOTER                        -->
+    <!-- ============================= -->
+
+    <div class="footer-col footer-newsletter">
+        <form id="newsletterForm">
+        </form>
+    </div>
+    <footer class="bg-[#0A4A41] text-white pt-24 pb-12 text-xs font-light relative overflow-hidden">
+        <div
+            class="absolute inset-0 bg-[radial-gradient(#00bfa5_1px,transparent_1px)] [background-size:16px_16px] opacity-5 pointer-events-none">
+        </div>
+        <div
+            class="w-full max-w-7xl mx-auto px-6 relative z-10 grid sm:grid-cols-2 lg:grid-cols-12 gap-12 xl:gap-16 pb-16 border-b border-white/10">
+            <div class="lg:col-span-4 space-y-5">
+                <h4 class="text-2xl font-normal font-serif tracking-wide text-white">SchoolHub</h4>
+                <p class="text-teal-100/75 leading-relaxed text-sm">Your trusted platform for discovering, comparing,
+                    and choosing the right school for your family — making school search simple, transparent, and
+                    stress-free.</p>
+                <div class="flex gap-2.5 pt-2">
+                    <a href="#"
+                        class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#00bfa5] hover:text-white transition duration-300"><i
+                            class="fa-brands fa-instagram text-sm"></i></a>
+                    <a href="#"
+                        class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#00bfa5] hover:text-white transition duration-300"><i
+                            class="fa-brands fa-twitter text-sm"></i></a>
+                    <a href="#"
+                        class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#00bfa5] hover:text-white transition duration-300"><i
+                            class="fa-brands fa-facebook-f text-sm"></i></a>
+                    <a href="#"
+                        class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#00bfa5] hover:text-white transition duration-300"><i
+                            class="fa-brands fa-linkedin-in text-sm"></i></a>
+                </div>
+            </div>
+            <div class="lg:col-span-3 space-y-4">
+                <h4 class="text-sm uppercase font-bold tracking-widest text-emerald-400">Academic Paths</h4>
+                <ul class="space-y-3 text-teal-100/80 text-sm font-medium">
+                    <li><a href="#" class="footer-link flex items-center gap-1.5"> Early Childhood Track</a></li>
+                    <li><a href="#" class="footer-link flex items-center gap-1.5"> Elementary Milestones</a></li>
+                    <li><a href="#" class="footer-link flex items-center gap-1.5"> Advanced Science Prep</a></li>
+                    <li><a href="#" class="footer-link flex items-center gap-1.5"> Creative Fine Arts Track</a></li>
+                </ul>
+            </div>
+            <div class="lg:col-span-2 space-y-4">
+                <h4 class="text-sm uppercase font-bold tracking-widest text-emerald-400">Resources</h4>
+                <ul class="space-y-3 text-teal-100/80 text-sm font-medium">
+                    <li><a href="#" class="footer-link">About System</a></li>
+                    <li><a href="#" class="footer-link">Staff Directory</a></li>
+                    <li><a href="#" class="footer-link">Admissions 2026</a></li>
+                    <li><a href="#" class="footer-link">Parent Portal</a></li>
+                </ul>
+            </div>
+            <div class="lg:col-span-3 space-y-4">
+                <h4 class="text-sm uppercase font-bold tracking-widest text-emerald-400">Contact Office</h4>
+                <div class="space-y-3 text-teal-100/80 text-sm">
+                    <p class="flex items-start gap-2.5 leading-relaxed"><i
+                            class="fa-solid fa-location-dot text-emerald-400 mt-1"></i><span>43 Raymouth Rd. Baltemoer,
+                            London 3910</span></p>
+                    <p class="flex items-center gap-2.5"><i
+                            class="fa-solid fa-phone text-emerald-400"></i><span>+1(123)-456-7890</span></p>
+                    <p class="flex items-center gap-2.5"><i
+                            class="fa-solid fa-envelope text-emerald-400"></i><span>info@mydomain.com</span></p>
+                </div>
+            </div>
+        </div>
+        <div
+            class="w-full max-w-7xl mx-auto px-6 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-teal-100/50 text-xs">
+            <p>Copyright ©2026 All rights reserved | Making school search simple for every family.</p>
+            <div class="flex gap-6"><a href="#" class="hover:text-white transition">Privacy Policy</a><a href="#"
+                    class="hover:text-white transition">Terms of Service</a></div>
+        </div>
+    </footer>
+    <!-- ============================= -->
+    <!-- ADD REVIEW MODAL              -->
+    <!-- ============================= -->
+    <div class="modal-overlay" id="reviewModalOverlay">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="reviewModal">
+            <button class="modal-close" id="modalCloseBtn" aria-label="Close">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+            </button>
+
+            <h2 class="modal-title" id="modalTitle">Add Your Review</h2>
+            <p class="modal-subtitle">Share your experience to help other families.</p>
+
+            <form id="reviewForm" novalidate>
+                <div class="form-group">
+                    <label for="reviewName">Full Name</label>
+                    <input type="text" id="reviewName" name="fullName" placeholder="e.g. Jane Doe" autocomplete="name">
+                    <span class="form-error" id="errorName"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewEmail">Email</label>
+                    <input type="email" id="reviewEmail" name="email" placeholder="e.g. jane@example.com"
+                        autocomplete="email">
+                    <span class="form-error" id="errorEmail"></span>
+                </div>
+
+                <div class="form-group">
+                    <label id="starRatingLabel">Star Rating</label>
+                    <div class="star-rating-input" id="starRatingInput" role="radiogroup"
+                        aria-labelledby="starRatingLabel">
+                        <button type="button" class="star-input" data-value="1" aria-label="1 star"
+                            tabindex="0">★</button>
+                        <button type="button" class="star-input" data-value="2" aria-label="2 stars"
+                            tabindex="0">★</button>
+                        <button type="button" class="star-input" data-value="3" aria-label="3 stars"
+                            tabindex="0">★</button>
+                        <button type="button" class="star-input" data-value="4" aria-label="4 stars"
+                            tabindex="0">★</button>
+                        <button type="button" class="star-input" data-value="5" aria-label="5 stars"
+                            tabindex="0">★</button>
+                    </div>
+                    <span class="form-error" id="errorRating"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewText">Review Text</label>
+                    <textarea id="reviewText" name="reviewText" rows="4"
+                        placeholder="Tell us about your experience..."></textarea>
+                    <span class="form-error" id="errorText"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="submitReviewBtn">
+                    <span class="btn-label">Submit Review</span>
+                    <span class="spinner spinner-btn" hidden></span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast notification for feedback -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script>
+        (function () {
+            const menuToggle = document.getElementById('menuToggle');
+            const mobilePanel = document.getElementById('mobileNavPanel');
+            let menuOpen = false;
+
+            function setMenu(open) {
+                menuOpen = open;
+                mobilePanel.classList.toggle('open', menuOpen);
+                menuToggle.setAttribute('aria-expanded', String(menuOpen));
+                const icon = menuToggle.querySelector('i');
+                icon.className = menuOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+            }
+
+            menuToggle.addEventListener('click', function (e) {
+                e.stopPropagation();
+                setMenu(!menuOpen);
+            });
+
+            // Close the menu when a nav link inside it is clicked
+            mobilePanel.addEventListener('click', function (e) {
+                if (e.target.tagName === 'A') setMenu(false);
+            });
+
+            // Close the menu when clicking outside the header
+            document.addEventListener('click', function (e) {
+                if (menuOpen && !document.getElementById('main-header').contains(e.target)) {
+                    setMenu(false);
+                }
+            });
+
+            // Close the menu on Escape
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && menuOpen) setMenu(false);
+            });
+
+            // Close the menu automatically if the screen is resized back to desktop width
+            window.addEventListener('resize', function () {
+                if (window.innerWidth >= 1024 && menuOpen) setMenu(false);
+            });
+        })();
+    </script>
+    <script src="./js/details.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Email Sent | SchoolHub</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "background": "#f8fafc",
+                        "primary": "#00322b",
+                        "on-surface-variant": "#475569",
+                        "on-surface": "#0f172a",
+                        "secondary": "#006b5c",
+                        "mint-accent": "#00BFA5"
+                    },
+                    spacing: {
+                        "stack-xl": "64px",
+                        "container-max": "1280px",
+                        "stack-md": "16px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "stack-lg": "32px"
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Work Sans', sans-serif; }
+        h1, h2, .logo { font-family: 'Playfair Display', serif; }
+        .glass-card {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+        }
+    </style>
+    <link href="./css/email-sent.css" rel="stylesheet"/>
+</head>
+
+<body class="bg-background text-on-surface min-h-screen flex flex-col overflow-x-hidden antialiased">
+
+    <!-- Main -->
+    <main class="flex-grow flex items-center justify-center relative pt-[72px] px-margin-mobile">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
+            <div class="absolute -top-[10%] -left-[5%] w-[40%] h-[40%] bg-[#99d2c5]/20 blur-[120px] rounded-full"></div>
+            <div class="absolute -bottom-[10%] -right-[5%] w-[40%] h-[40%] bg-[#68fadd]/10 blur-[120px] rounded-full"></div>
+        </div>
+
+        <div class="relative z-10 w-full max-w-[480px] my-8">
+            <div class="glass-card rounded-xl p-8 md:p-12 text-center">
+                <div class="w-16 h-16 bg-[#e0faf5] text-[#006b5c] rounded-xl flex items-center justify-center mx-auto mb-stack-md">
+                    <span class="material-symbols-outlined text-[36px]" style="font-variation-settings: 'FILL' 1">check_circle</span>
+                </div>
+                <h1 class="text-3xl font-bold text-[#00322b] mb-3">Check Your Email</h1>
+                <p class="text-sm text-[#475569] mb-stack-lg">We've sent a password reset link to your email address. Please check your inbox.</p>
+                
+                <div class="flex flex-col gap-3">
+                    <button class="w-full bg-[#006b5c] text-white py-4 rounded-lg text-xs font-semibold uppercase tracking-widest hover:bg-[#0a4a41] shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2" id="resendBtn">
+                        <span class="material-symbols-outlined text-[18px]">refresh</span>
+                        Resend Verification Email
+                    </button>
+                    <a class="inline-flex items-center justify-center gap-2 py-3 text-sm font-medium text-[#475569] hover:text-[#006b5c] transition-colors duration-300" href="./login.html">
+                        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                        Back to Login
+                    </a>
+                    <a class="inline-flex items-center justify-center gap-2 text-xs text-[#94a3b8] hover:text-[#006b5c] transition-colors duration-300 underline" href="./create-password.html">
+                        Open the reset link (demo)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Page Structural Footer Layer -->
+    <footer class="w-full py-8 bg-primary text-white/50 text-xs mt-auto z-10 border-t border-slate-800">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+            <p>© 2026 SchoolHub Management Portal. Encryption Enabled.</p>
+            <div class="flex gap-6 font-medium">
+                <a class="hover:text-mint-accent transition-colors" href="#">Security Parameters</a>
+                <a class="hover:text-mint-accent transition-colors" href="#">System Status</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/email-sent.js"></script>
+</body>
+</html>

@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | SchoolHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@300;400;500;600;700&display=swap');
+
+    body {
+      font-family: 'Work Sans', sans-serif;
+    }
+
+    h1, h2, h3, h4, .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .mobile-nav-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.2, 0, 0, 1), opacity 0.25s ease, padding 0.3s ease;
+      opacity: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    .mobile-nav-panel.open {
+      max-height: 700px;
+      opacity: 1;
+      padding-top: 1.25rem;
+      padding-bottom: 1.5rem;
+    }
+
+    .value-item {
+      transition: all 0.2s ease;
+    }
+
+    .value-item:hover {
+      background: white;
+      box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.08);
+      border-color: #d1d9e6;
+    }
+
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(0, 191, 165, 0.4); }
+      70% { box-shadow: 0 0 0 12px rgba(0, 191, 165, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 191, 165, 0); }
+    }
+
+    .pulse-ring {
+      animation: pulse-ring 2s ease-out infinite;
+    }
+  </style>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Work+Sans:wght@400;500;600;700&display=swap');
+        
+        body { font-family: 'Work Sans', sans-serif; background-color: #f8fafc; }
+        h1, h2, .logo { font-family: 'Playfair Display', serif; }
+        .text-primary { color: #0A4A41; }
+        .text-secondary { color: #00bfa5; }
+        .bg-primary { background-color: #0A4A41; }
+        .bg-secondary { background-color: #00bfa5; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+        }
+
+        .hover-lift {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.12);
+        }
+
+        .input-focus:focus {
+            border-color: #00bfa5;
+            box-shadow: 0 0 0 4px rgba(0, 191, 165, 0.12);
+            background: white;
+        }
+
+        .toggle-checkbox:checked + .toggle-track {
+            background: linear-gradient(135deg, #00bfa5, #0A4A41);
+        }
+        .toggle-checkbox:checked + .toggle-track .toggle-dot {
+            transform: translateX(100%);
+        }
+
+        .section-icon {
+            background: linear-gradient(135deg, #e0faf5, #b8e6dd);
+            box-shadow: 0 4px 12px rgba(0, 191, 165, 0.12);
+        }
+
+        .gradient-border-top {
+            position: relative;
+        }
+        .gradient-border-top::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #00bfa5, #0A4A41, #00bfa5);
+            background-size: 200% 100%;
+            animation: gradientMove 4s ease-in-out infinite;
+            border-radius: 3px 3px 0 0;
+        }
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .footer-link {
+            transition: color 0.2s, transform 0.2s;
+        }
+        .footer-link:hover {
+            color: #00bfa5;
+            transform: translateX(4px);
+        }
+
+        .saved-item {
+            transition: all 0.3s ease;
+        }
+        .saved-item:hover {
+            transform: translateX(6px);
+            background: #f8fafc;
+        }
+
+        .heart-btn {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .heart-btn:hover {
+            transform: scale(1.15);
+        }
+
+        .saved-section {
+            transition: max-height 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .saved-section.open {
+            max-height: 800px;
+            opacity: 1;
+        }
+
+        .bg-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+        }
+        .border-primary-light {
+            border-color: #0A4A41;
+        }
+        .bg-primary-light {
+            background-color: #f0faf8;
+        }
+        .bg-primary-gradient {
+            background: linear-gradient(135deg, #0A4A41, #006b5c);
+        }
+        .text-primary-dark {
+            color: #0A4A41;
+        }
+        .text-secondary-light {
+            color: #00bfa5;
+        }
+        .bg-secondary-light {
+            background-color: #00bfa5;
+        }
+        .bg-primary-dark {
+            background-color: #0A4A41;
+        }
+        .hover-bg-primary-dark:hover {
+            background-color: #0A4A41;
+        }
+
+        .mobile-nav-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.2, 0, 0, 1), opacity 0.25s ease, padding 0.3s ease;
+      opacity: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    .mobile-nav-panel.open {
+      max-height: 700px;
+      opacity: 1;
+      padding-top: 1.25rem;
+      padding-bottom: 1.5rem;
+    }
+    </style>
+</head>
+
+<body class="pt-[72px] antialiased min-h-screen flex flex-col">
+
+    <!-- ========== HEADER ========== -->
+<header id="main-header" class="fixed top-0 left-0 w-full z-50 bg-white shadow-sm border-b border-slate-200/60 transition-all duration-300">
+  <div class="w-full px-4 sm:px-12 h-[72px] flex items-center justify-between relative">
+    <a href="./home.html" class="text-2xl font-bold tracking-tight text-[#0A4A41] font-serif transition-colors flex items-center gap-2">SchoolHub <i class="fa-solid fa-graduation-cap text-base text-[#00bfa5]"></i></a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden lg:flex items-center gap-10 text-slate-600 text-sm font-semibold tracking-wide transition-colors">
+      <a href="./home.html" class="hover:text-[#0A4A41] transition pb-1">Home</a>
+      <a href="./schools.html" class="hover:text-[#0A4A41] transition pb-1">Schools</a>
+      <a href="./compare.html" class="hover:text-[#0A4A41] transition pb-1">Compare</a>
+      <a href="./about.html" class="hover:text-[#0A4A41] transition pb-1">About Us</a>
+      <a href="./contact-us.html" class="hover:text-[#0A4A41] transition pb-1">Contact Us</a>
+    </nav>
+
+    <div class="flex items-center gap-4">
+      <a href="./profile.html" class="w-9 h-9 rounded-full bg-[#0A4A41] text-white flex items-center justify-center text-sm font-bold shadow-sm hover:bg-[#00bfa5] transition-colors" title="Profile"><i class="fa-solid fa-user"></i></a>
+      <a href="./login.html" class="hidden sm:inline-block text-sm font-semibold text-slate-600 hover:text-[#0A4A41] transition-colors">Login</a>
+      <a href="./sign.html" class="bg-[#00bfa5] hover:bg-[#0A4A41] text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full shadow-sm transition-all transform hover:-translate-y-0.5">Sign Up</a>
+      <button id="menuToggle" class="lg:hidden text-[#0A4A41] text-2xl focus:outline-none transition-colors" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Panel -->
+  <div id="mobileNavPanel" class="mobile-nav-panel w-full px-6 border-t border-slate-100 lg:hidden transition-all bg-white">
+    <div class="flex flex-col space-y-4 text-sm font-medium text-slate-600">
+      <a href="./home.html" class="hover:text-[#0A4A41] transition">Home</a>
+      <a href="./schools.html" class="hover:text-[#0A4A41] transition">Schools</a>
+      <a href="./compare.html" class="hover:text-[#0A4A41] transition">Compare</a>
+      <a href="./about.html" class="hover:text-[#0A4A41] transition">About Us</a>
+      <a href="./contact-us.html" class="hover:text-[#0A4A41] transition">Contact Us</a>
+      <hr class="border-slate-100">
+      <a href="./login.html" class="text-slate-600 font-semibold pt-1">Login</a>
+    </div>
+  </div>
+</header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="flex-grow max-w-7xl mx-auto p-6 w-full">
+
+        <!-- ===== PROFILE HEADER ===== -->
+        <div class="glass-card rounded-3xl p-6 md:p-8 mb-8 shadow-xl relative overflow-hidden hover-lift gradient-border-top">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-[#00bfa5]/5 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 w-48 h-48 bg-[#0A4A41]/5 rounded-full blur-2xl"></div>
+            
+            <div class="flex flex-col md:flex-row items-center gap-6 relative z-10">
+                <div class="flex-1 text-center md:text-left">
+                    <div class="flex items-center gap-3 justify-center md:justify-start flex-wrap">
+                        <h1 class="text-2xl md:text-3xl font-bold text-[#0A4A41]">Alex Johnson</h1>
+                        <span class="bg-gradient-to-r from-[#00bfa5] to-[#0A4A41] text-white text-[9px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
+                            <i class="fa-regular fa-circle-check mr-1"></i> Verified
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-500 mt-1"><i class="fa-regular fa-envelope mr-1.5 text-[#00bfa5]"></i> alex.johnson@example.com</p>
+                    <div class="flex flex-wrap gap-4 mt-2 justify-center md:justify-start text-xs text-slate-500">
+                        <span><i class="fa-solid fa-phone text-[#00bfa5] mr-1"></i> +1 (555) 234-5678</span>
+                        <span><i class="fa-solid fa-location-dot text-[#00bfa5] mr-1"></i> London, Greater Area</span>
+                        <span><i class="fa-regular fa-calendar text-[#00bfa5] mr-1"></i> Member since 2023</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SINGLE COLUMN LAYOUT (full width like header) ===== -->
+        <div class="space-y-6">
+
+            <!-- Personal Information -->
+            <div class="bg-card rounded-3xl border border-slate-200/60 shadow-sm overflow-hidden hover-lift">
+                <div class="p-6 md:p-8">
+                    <div class="flex items-center gap-3 border-b border-slate-200/60 pb-4 mb-6">
+                        <div class="w-10 h-10 rounded-2xl section-icon flex items-center justify-center text-[#0A4A41]">
+                            <i class="fa-regular fa-user text-base"></i>
+                        </div>
+                        <h2 class="text-xl font-bold text-[#0A4A41]">Personal Information</h2>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Full Name</label>
+                            <div class="relative">
+                                <i class="fa-regular fa-circle-user absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                <input type="text" value="Alex Johnson" class="w-full pl-11 pr-4 py-3 bg-slate-50/70 border border-slate-200 rounded-2xl text-sm focus:border-[#00bfa5] outline-none transition-all input-focus">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Email Address</label>
+                            <div class="relative">
+                                <i class="fa-regular fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                <input type="email" value="alex.johnson@example.com" class="w-full pl-11 pr-4 py-3 bg-slate-50/70 border border-slate-200 rounded-2xl text-sm focus:border-[#00bfa5] outline-none transition-all input-focus">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Phone Number</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-phone absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                <input type="tel" value="+1 (555) 234-5678" class="w-full pl-11 pr-4 py-3 bg-slate-50/70 border border-slate-200 rounded-2xl text-sm focus:border-[#00bfa5] outline-none transition-all input-focus">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Location</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-location-dot absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                <input type="text" value="London, Greater Area" class="w-full pl-11 pr-4 py-3 bg-slate-50/70 border border-slate-200 rounded-2xl text-sm focus:border-[#00bfa5] outline-none transition-all input-focus">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Save button for personal info -->
+                    <div class="mt-6 pt-4 border-t border-slate-200/60 flex justify-end">
+                        <button onclick="savePersonalInfo()" class="bg-[#00bfa5] hover:bg-[#0A4A41] text-white font-bold py-2.5 px-6 rounded-xl transition-all uppercase tracking-widest text-xs shadow-sm hover:shadow-md transform hover:-translate-y-0.5 active:scale-95 flex items-center gap-2">
+                            <i class="fa-regular fa-floppy-disk"></i> Save Personal Info
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security -->
+            <div class="bg-card rounded-3xl border border-slate-200/60 shadow-sm overflow-hidden hover-lift">
+                <div class="p-6 md:p-8">
+                    <div class="flex items-center gap-3 border-b border-slate-200/60 pb-4 mb-6">
+                        <div class="w-10 h-10 rounded-2xl section-icon flex items-center justify-center text-[#0A4A41]">
+                            <i class="fa-solid fa-shield-halved text-base"></i>
+                        </div>
+                        <h2 class="text-xl font-bold text-[#0A4A41]">Security</h2>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Current Password</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                <input type="password" placeholder="••••••••" class="w-full pl-11 pr-4 py-3 bg-slate-50/70 border border-slate-200 rounded-2xl text-sm focus:border-[#00bfa5] outline-none transition-all input-focus">
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">New Password</label>
+                                <div class="relative">
+                                    <i class="fa-solid fa-key absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                    <input type="password" placeholder="••••••••" class="w-full pl-11 pr-4 py-3 bg-slate-50/70 border border-slate-200 rounded-2xl text-sm focus:border-[#00bfa5] outline-none transition-all input-focus">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Confirm Password</label>
+                                <div class="relative">
+                                    <i class="fa-regular fa-circle-check absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                    <input type="password" placeholder="••••••••" class="w-full pl-11 pr-4 py-3 bg-slate-50/70 border border-slate-200 rounded-2xl text-sm focus:border-[#00bfa5] outline-none transition-all input-focus">
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Save button for password -->
+                        <div class="mt-4 pt-4 border-t border-slate-200/60 flex justify-end">
+                            <button onclick="savePassword()" class="bg-[#00bfa5] hover:bg-[#0A4A41] text-white font-bold py-2.5 px-6 rounded-xl transition-all uppercase tracking-widest text-xs shadow-sm hover:shadow-md transform hover:-translate-y-0.5 active:scale-95 flex items-center gap-2">
+                                <i class="fa-regular fa-floppy-disk"></i> Update Password
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SAVED ITEMS SECTION ===== -->
+            <div class="bg-card rounded-3xl border border-slate-200/60 shadow-sm overflow-hidden hover-lift">
+                <div class="p-6 md:p-8">
+                    <div class="flex items-center justify-between border-b border-slate-200/60 pb-4 mb-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-2xl section-icon flex items-center justify-center text-[#0A4A41]">
+                                <i class="fa-regular fa-heart text-base"></i>
+                            </div>
+                            <h2 class="text-xl font-bold text-[#0A4A41]">Saved Items</h2>
+                            <span class="text-[9px] text-slate-400 bg-slate-50 px-2.5 py-0.5 rounded-full border border-slate-200/50" id="savedBadge">3 schools</span>
+                        </div>
+                        <button onclick="toggleSavedSection()" class="text-xs text-[#00bfa5] hover:text-[#0A4A41] font-semibold transition-colors flex items-center gap-1">
+                            <span id="toggleLabel">Show</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] transition-transform" id="toggleIcon"></i>
+                        </button>
+                    </div>
+
+                    <div class="saved-section open" id="savedSection">
+                        <div class="space-y-3">
+                            <div class="saved-item flex items-center gap-4 p-3 rounded-2xl border border-slate-100 hover:border-[#00bfa5]/30 transition-all">
+                                <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#e0faf5] to-[#b8e6dd] flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-school text-[#0A4A41] text-xl"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="text-sm font-semibold text-[#0A4A41]">Harmony Academy</h4>
+                                    <p class="text-xs text-slate-400"><i class="fa-solid fa-location-dot mr-1"></i> Portland, OR</p>
+                                    <div class="flex items-center gap-2 mt-0.5">
+                                        <span class="text-[9px] bg-[#e0faf5] text-[#0A4A41] px-2 py-0.5 rounded-full">IB Diploma</span>
+                                        <span class="text-[9px] text-slate-400">★ 4.9</span>
+                                    </div>
+                                </div>
+                                <button onclick="removeSaved(1, event)" class="heart-btn text-slate-300 hover:text-red-500 p-1.5 rounded-full hover:bg-red-50 transition-all">
+                                    <i class="fa-solid fa-xmark text-sm"></i>
+                                </button>
+                            </div>
+
+                            <div class="saved-item flex items-center gap-4 p-3 rounded-2xl border border-slate-100 hover:border-[#00bfa5]/30 transition-all">
+                                <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#e0faf5] to-[#b8e6dd] flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-school text-[#0A4A41] text-xl"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="text-sm font-semibold text-[#0A4A41]">Nova Tech Institute</h4>
+                                    <p class="text-xs text-slate-400"><i class="fa-solid fa-location-dot mr-1"></i> Palo Alto, CA</p>
+                                    <div class="flex items-center gap-2 mt-0.5">
+                                        <span class="text-[9px] bg-[#e0faf5] text-[#0A4A41] px-2 py-0.5 rounded-full">STEM</span>
+                                        <span class="text-[9px] text-slate-400">★ 5.0</span>
+                                    </div>
+                                </div>
+                                <button onclick="removeSaved(2, event)" class="heart-btn text-slate-300 hover:text-red-500 p-1.5 rounded-full hover:bg-red-50 transition-all">
+                                    <i class="fa-solid fa-xmark text-sm"></i>
+                                </button>
+                            </div>
+
+                            <div class="saved-item flex items-center gap-4 p-3 rounded-2xl border border-slate-100 hover:border-[#00bfa5]/30 transition-all">
+                                <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#e0faf5] to-[#b8e6dd] flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-school text-[#0A4A41] text-xl"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="text-sm font-semibold text-[#0A4A41]">St. Andrews Prep</h4>
+                                    <p class="text-xs text-slate-400"><i class="fa-solid fa-location-dot mr-1"></i> London, UK</p>
+                                    <div class="flex items-center gap-2 mt-0.5">
+                                        <span class="text-[9px] bg-[#e0faf5] text-[#0A4A41] px-2 py-0.5 rounded-full">A-Levels</span>
+                                        <span class="text-[9px] text-slate-400">★ 4.8</span>
+                                    </div>
+                                </div>
+                                <button onclick="removeSaved(3, event)" class="heart-btn text-slate-300 hover:text-red-500 p-1.5 rounded-full hover:bg-red-50 transition-all">
+                                    <i class="fa-solid fa-xmark text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="emptySaved" class="hidden text-center py-8">
+                            <div class="w-16 h-16 rounded-2xl bg-slate-50 flex items-center justify-center mx-auto mb-3">
+                                <i class="fa-regular fa-heart text-2xl text-slate-300"></i>
+                            </div>
+                            <p class="text-sm text-slate-400">No saved schools yet</p>
+                            <p class="text-xs text-slate-300 mt-1">Explore schools and click the heart icon to save them</p>
+                            <a href="#" class="inline-block mt-4 text-[#00bfa5] hover:text-[#0A4A41] text-xs font-semibold transition-colors">Browse Schools →</a>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-100 text-center">
+                            <a href="#" class="text-xs text-[#00bfa5] hover:text-[#0A4A41] font-medium transition-colors flex items-center justify-center gap-1">
+                                View All Saved Schools
+                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+  <footer class="bg-[#0A4A41] text-white pt-24 pb-12 text-xs font-light relative overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(#00bfa5_1px,transparent_1px)] [background-size:16px_16px] opacity-5 pointer-events-none"></div>
+    <div class="w-full max-w-7xl mx-auto px-6 relative z-10 grid sm:grid-cols-2 lg:grid-cols-12 gap-12 xl:gap-16 pb-16 border-b border-white/10">
+      <div class="lg:col-span-4 space-y-5">
+        <h4 class="text-2xl font-normal font-serif tracking-wide text-white">SchoolHub</h4>
+        <p class="text-teal-100/75 leading-relaxed text-sm">Your trusted platform for discovering, comparing, and choosing the right school for your family — making school search simple, transparent, and stress-free.</p>
+        <div class="flex gap-2.5 pt-2">
+          <a href="#" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#00bfa5] hover:text-white transition duration-300"><i class="fa-brands fa-instagram text-sm"></i></a>
+          <a href="#" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#00bfa5] hover:text-white transition duration-300"><i class="fa-brands fa-twitter text-sm"></i></a>
+          <a href="#" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#00bfa5] hover:text-white transition duration-300"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+          <a href="#" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#00bfa5] hover:text-white transition duration-300"><i class="fa-brands fa-linkedin-in text-sm"></i></a>
+        </div>
+      </div>
+      <div class="lg:col-span-3 space-y-4">
+        <h4 class="text-sm uppercase font-bold tracking-widest text-emerald-400">Academic Paths</h4>
+        <ul class="space-y-3 text-teal-100/80 text-sm font-medium">
+          <li><a href="#" class="footer-link flex items-center gap-1.5"> Early Childhood Track</a></li>
+          <li><a href="#" class="footer-link flex items-center gap-1.5"> Elementary Milestones</a></li>
+          <li><a href="#" class="footer-link flex items-center gap-1.5"> Advanced Science Prep</a></li>
+          <li><a href="#" class="footer-link flex items-center gap-1.5"> Creative Fine Arts Track</a></li>
+        </ul>
+      </div>
+      <div class="lg:col-span-2 space-y-4">
+        <h4 class="text-sm uppercase font-bold tracking-widest text-emerald-400">Resources</h4>
+        <ul class="space-y-3 text-teal-100/80 text-sm font-medium">
+          <li><a href="#" class="footer-link">About System</a></li>
+          <li><a href="#" class="footer-link">Staff Directory</a></li>
+          <li><a href="#" class="footer-link">Admissions 2026</a></li>
+          <li><a href="#" class="footer-link">Parent Portal</a></li>
+        </ul>
+      </div>
+      <div class="lg:col-span-3 space-y-4">
+        <h4 class="text-sm uppercase font-bold tracking-widest text-emerald-400">Contact Office</h4>
+        <div class="space-y-3 text-teal-100/80 text-sm">
+          <p class="flex items-start gap-2.5 leading-relaxed"><i class="fa-solid fa-location-dot text-emerald-400 mt-1"></i><span>43 Raymouth Rd. Baltemoer, London 3910</span></p>
+          <p class="flex items-center gap-2.5"><i class="fa-solid fa-phone text-emerald-400"></i><span>+1(123)-456-7890</span></p>
+          <p class="flex items-center gap-2.5"><i class="fa-solid fa-envelope text-emerald-400"></i><span>info@mydomain.com</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="w-full max-w-7xl mx-auto px-6 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-teal-100/50 text-xs">
+      <p>Copyright ©2026 All rights reserved | Making school search simple for every family.</p>
+      <div class="flex gap-6"><a href="#" class="hover:text-white transition">Privacy Policy</a><a href="#" class="hover:text-white transition">Terms of Service</a></div>
+    </div>
+  </footer>
+
+    <script>
+        // Mobile menu toggle
+document.addEventListener('DOMContentLoaded', function() {
+    const menuToggle = document.getElementById('menuToggle');
+    const mobilePanel = document.getElementById('mobileNavPanel');
+    
+    if (menuToggle && mobilePanel) {
+        menuToggle.addEventListener('click', function() {
+            // Toggle the 'open' class
+            mobilePanel.classList.toggle('open');
+            
+            // Toggle the icon between bars and xmark
+            const icon = menuToggle.querySelector('i');
+            if (icon) {
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-xmark');
+            }
+        });
+    }
+});
+        // Saved items count
+        let savedCount = 3;
+        let savedItems = [
+            { id: 1, name: "Harmony Academy", location: "Portland, OR", tag: "IB Diploma", rating: "4.9" },
+            { id: 2, name: "Nova Tech Institute", location: "Palo Alto, CA", tag: "STEM", rating: "5.0" },
+            { id: 3, name: "St. Andrews Prep", location: "London, UK", tag: "A-Levels", rating: "4.8" }
+        ];
+
+        function updateSavedUI() {
+            document.getElementById('savedBadge').textContent = savedCount + ' schools';
+            
+            const emptyState = document.getElementById('emptySaved');
+            const itemsContainer = document.querySelector('.saved-section .space-y-3');
+            const viewAllLink = document.querySelector('.saved-section .mt-4');
+            
+            if (savedCount === 0) {
+                emptyState.classList.remove('hidden');
+                itemsContainer.style.display = 'none';
+                viewAllLink.style.display = 'none';
+            } else {
+                emptyState.classList.add('hidden');
+                itemsContainer.style.display = 'block';
+                viewAllLink.style.display = 'block';
+            }
+        }
+
+        function removeSaved(id, event) {
+            event.stopPropagation();
+            const item = savedItems.find(i => i.id === id);
+            if (item) {
+                savedItems = savedItems.filter(i => i.id !== id);
+                savedCount = savedItems.length;
+                updateSavedUI();
+                
+                const itemElement = event.target.closest('.saved-item');
+                if (itemElement) {
+                    itemElement.style.transition = 'all 0.3s ease';
+                    itemElement.style.opacity = '0';
+                    itemElement.style.transform = 'translateX(20px)';
+                    setTimeout(() => {
+                        itemElement.remove();
+                        if (savedCount === 0) {
+                            updateSavedUI();
+                        }
+                    }, 300);
+                }
+            }
+        }
+
+        function toggleSavedSection() {
+            const section = document.getElementById('savedSection');
+            const toggleLabel = document.getElementById('toggleLabel');
+            const toggleIcon = document.getElementById('toggleIcon');
+            
+            section.classList.toggle('open');
+            
+            if (section.classList.contains('open')) {
+                toggleLabel.textContent = 'Hide';
+                toggleIcon.style.transform = 'rotate(180deg)';
+            } else {
+                toggleLabel.textContent = 'Show';
+                toggleIcon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Save functions
+        function savePersonalInfo() {
+            alert('✅ Personal information saved successfully!');
+        }
+
+        function savePassword() {
+            alert('✅ Password updated successfully!');
+        }
+
+        function handleLogout() {
+            if (confirm("Are you sure you want to log out?")) {
+                window.location.href = './login.html';
+            }
+        }
+
+        // Initialize
+        updateSavedUI();
+    </script>
+
+    
+
+    
+</body>
+</html>

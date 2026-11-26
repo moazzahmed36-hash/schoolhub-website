@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | SchoolHub</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+    <!-- Tailwind CSS & Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="./css/contact-us.css">
+    <script src="js/contact-us.js" defer></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@300;400;500;600;700&display=swap');
+
+    body {
+      font-family: 'Work Sans', sans-serif;
+    }
+
+    h1, h2, h3, h4, .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .mobile-nav-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.2, 0, 0, 1), opacity 0.25s ease, padding 0.3s ease;
+      opacity: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    .mobile-nav-panel.open {
+      max-height: 700px;
+      opacity: 1;
+      padding-top: 1.25rem;
+      padding-bottom: 1.5rem;
+    }
+
+    .value-item {
+      transition: all 0.2s ease;
+    }
+
+    .value-item:hover {
+      background: white;
+      box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.08);
+      border-color: #d1d9e6;
+    }
+
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(0, 191, 165, 0.4); }
+      70% { box-shadow: 0 0 0 12px rgba(0, 191, 165, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 191, 165, 0); }
+    }
+
+    .pulse-ring {
+      animation: pulse-ring 2s ease-out infinite;
+    }
+  </style>
+</head>
+
+<body class="bg-[#f8fafc] text-[#0f172a] antialiased pt-[72px] flex flex-col min-h-screen">
+
+    <!-- ========== HEADER ========== -->
+<header id="main-header" class="fixed top-0 left-0 w-full z-50 bg-white shadow-sm border-b border-slate-200/60 transition-all duration-300">
+  <div class="w-full px-4 sm:px-12 h-[72px] flex items-center justify-between relative">
+    <a href="./home.html" class="text-2xl font-bold tracking-tight text-[#0A4A41] font-serif transition-colors flex items-center gap-2">SchoolHub <i class="fa-solid fa-graduation-cap text-base text-[#00bfa5]"></i></a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden lg:flex items-center gap-10 text-slate-600 text-sm font-semibold tracking-wide transition-colors">
+      <a href="./home.html" class="hover:text-[#0A4A41] transition pb-1">Home</a>
+      <a href="./schools.html" class="hover:text-[#0A4A41] transition pb-1">Schools</a>
+      <a href="./compare.html" class="hover:text-[#0A4A41] transition pb-1">Compare</a>
+      <a href="./about.html" class="hover:text-[#0A4A41] transition pb-1">About Us</a>
+      <a href="./contact-us.html" class="hover:text-[#0A4A41] transition pb-1">Contact Us</a>
+    </nav>
+
+    <div class="flex items-center gap-4">
+      <a href="./profile.html" class="w-9 h-9 rounded-full bg-[#0A4A41] text-white flex items-center justify-center text-sm font-bold shadow-sm hover:bg-[#00bfa5] transition-colors" title="Profile"><i class="fa-solid fa-user"></i></a>
+      <a href="./login.html" class="hidden sm:inline-block text-sm font-semibold text-slate-600 hover:text-[#0A4A41] transition-colors">Login</a>
+      <a href="./sign.html" class="bg-[#00bfa5] hover:bg-[#0A4A41] text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full shadow-sm transition-all transform hover:-translate-y-0.5">Sign Up</a>
+      <button id="menuToggle" class="lg:hidden text-[#0A4A41] text-2xl focus:outline-none transition-colors" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Panel -->
+  <div id="mobileNavPanel" class="mobile-nav-panel w-full px-6 border-t border-slate-100 lg:hidden transition-all bg-white">
+    <div class="flex flex-col space-y-4 text-sm font-medium text-slate-600">
+      <a href="./home.html" class="hover:text-[#0A4A41] transition">Home</a>
+      <a href="./schools.html" class="hover:text-[#0A4A41] transition">Schools</a>
+      <a href="./compare.html" class="hover:text-[#0A4A41] transition">Compare</a>
+      <a href="./about.html" class="hover:text-[#0A4A41] transition">About Us</a>
+      <a href="./contact-us.html" class="hover:text-[#0A4A41] transition">Contact Us</a>
+      <hr class="border-slate-100">
+      <a href="./login.html" class="text-slate-600 font-semibold pt-1">Login</a>
+    </div>
+  </div>
+</header>
+
+    <!-- Main Dynamic Section Layout -->
+    <main class="flex-grow">
+        <section class="hero mt-8">
+            <!-- <span class="badge">Supportive Guidance</span> -->
+            <h1>Get in Touch!</h1>
+            <p>
+                Whether you're exploring options or ready to apply,
+                our team is here to guide your family through the
+                journey of elite academic selection.
+            </p>
+        </section>
+
+        <section class="contact-cards">
+            <div class="card">
+                <div class="icon"><i class="fa-solid fa-envelope"></i></div>
+                <h3>General Inquiries</h3>
+                <p>For broad questions about our school database.</p>
+                <span>hello@SchoolHub.com</span>
+            </div>
+
+            <div class="card">
+                <div class="icon"><i class="fa-solid fa-headset"></i></div>
+                <h3>Technical Support</h3>
+                <p>Need help with your account or portal access?</p>
+                <span>+44 20 7123 4567</span>
+            </div>
+
+            <div class="card">
+                <div class="icon"><i class="fa-solid fa-bullhorn"></i></div>
+                <h3>Media Relations</h3>
+                <p>Press inquiries and partnership proposals.</p>
+                <span>media@SchoolHub.com</span>
+            </div>
+
+            <div class="card">
+                <div class="icon"><i class="fa-solid fa-comments"></i></div>
+                <h3>Social & Chat</h3>
+                <p>Follow us on our social media channels and chat with us anytime.</p>
+                <span>@SchoolHub</span>
+            </div>
+        </section>
+
+        <section class="social mb-16">
+            <h2>Connect with our community</h2>
+            <p>Stay updated with the latest in academic excellence.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Standard Deep Green Footer -->
+  <footer class="bg-[#0A4A41] text-white pt-24 pb-12 text-xs font-light relative overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(#00bfa5_1px,transparent_1px)] [background-size:16px_16px] opacity-5 pointer-events-none"></div>
+    <div class="w-full max-w-7xl mx-auto px-6 relative z-10 grid sm:grid-cols-2 lg:grid-cols-12 gap-12 xl:gap-16 pb-16 border-b border-white/10">
+      <div class="lg:col-span-4 space-y-5">
+        <h4 class="text-2xl font-normal font-serif tracking-wide text-white">SchoolHub</h4>
+        <p class="text-teal-100/75 leading-relaxed text-sm">Your trusted platform for discovering, comparing, and choosing the right school for your family — making school search simple, transparent, and stress-free.</p>
+        <div class="flex gap-2.5 pt-2">
+          <a href="#" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#00bfa5] hover:text-white transition duration-300"><i class="fa-brands fa-instagram text-sm"></i></a>
+          <a href="#" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#00bfa5] hover:text-white transition duration-300"><i class="fa-brands fa-twitter text-sm"></i></a>
+          <a href="#" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#00bfa5] hover:text-white transition duration-300"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+          <a href="#" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#00bfa5] hover:text-white transition duration-300"><i class="fa-brands fa-linkedin-in text-sm"></i></a>
+        </div>
+      </div>
+      <div class="lg:col-span-3 space-y-4">
+        <h4 class="text-sm uppercase font-bold tracking-widest text-emerald-400">Academic Paths</h4>
+        <ul class="space-y-3 text-teal-100/80 text-sm font-medium">
+          <li><a href="#" class="footer-link flex items-center gap-1.5"> Early Childhood Track</a></li>
+          <li><a href="#" class="footer-link flex items-center gap-1.5"> Elementary Milestones</a></li>
+          <li><a href="#" class="footer-link flex items-center gap-1.5"> Advanced Science Prep</a></li>
+          <li><a href="#" class="footer-link flex items-center gap-1.5"> Creative Fine Arts Track</a></li>
+        </ul>
+      </div>
+      <div class="lg:col-span-2 space-y-4">
+        <h4 class="text-sm uppercase font-bold tracking-widest text-emerald-400">Resources</h4>
+        <ul class="space-y-3 text-teal-100/80 text-sm font-medium">
+          <li><a href="#" class="footer-link">About System</a></li>
+          <li><a href="#" class="footer-link">Staff Directory</a></li>
+          <li><a href="#" class="footer-link">Admissions 2026</a></li>
+          <li><a href="#" class="footer-link">Parent Portal</a></li>
+        </ul>
+      </div>
+      <div class="lg:col-span-3 space-y-4">
+        <h4 class="text-sm uppercase font-bold tracking-widest text-emerald-400">Contact Office</h4>
+        <div class="space-y-3 text-teal-100/80 text-sm">
+          <p class="flex items-start gap-2.5 leading-relaxed"><i class="fa-solid fa-location-dot text-emerald-400 mt-1"></i><span>43 Raymouth Rd. Baltemoer, London 3910</span></p>
+          <p class="flex items-center gap-2.5"><i class="fa-solid fa-phone text-emerald-400"></i><span>+1(123)-456-7890</span></p>
+          <p class="flex items-center gap-2.5"><i class="fa-solid fa-envelope text-emerald-400"></i><span>info@mydomain.com</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="w-full max-w-7xl mx-auto px-6 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-teal-100/50 text-xs">
+      <p>Copyright ©2026 All rights reserved | Making school search simple for every family.</p>
+      <div class="flex gap-6"><a href="#" class="hover:text-white transition">Privacy Policy</a><a href="#" class="hover:text-white transition">Terms of Service</a></div>
+    </div>
+  </footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const menuToggle = document.getElementById('menuToggle');
+    const mobilePanel = document.getElementById('mobileNavPanel');
+    
+    if (menuToggle && mobilePanel) {
+        menuToggle.addEventListener('click', function() {
+            // Toggle the 'open' class
+            mobilePanel.classList.toggle('open');
+            
+            // Toggle the icon between bars and xmark
+            const icon = menuToggle.querySelector('i');
+            if (icon) {
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-xmark');
+            }
+        });
+    }
+});
+</script>
+</body>
+
+</html>

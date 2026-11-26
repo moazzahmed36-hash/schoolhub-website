@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>School Comparison · SchoolHub</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Brand Fonts to perfectly align with Homepage style -->
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+  <!-- Tailwind + FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0A4A41",          /* Deep Forest Green */
+            "primary-container": "#0e5b50",
+            "secondary": "#00bfa5",        /* Mint Teal */
+            "secondary-container": "#e0faf5",
+            "on-secondary-container": "#004d43",
+            "on-primary": "#ffffff",
+            "surface-bright": "#f8fafc",
+            "surface-variant": "#e2e8f0",
+            "on-surface": "#0f172a",
+            "surface-container-lowest": "#ffffff",
+            "on-surface-variant": "#475569",
+            "background": "#f8fafc",
+            "on-background": "#0f172a",
+            "outline-variant": "#cbd5e1",
+            "outline": "#64748b",
+            "surface-container-low": "#f1f5f9",
+            "surface-container-high": "#e2e8f0",
+            "surface-container": "#f8fafc"
+          },
+          fontFamily: {
+            sans: ['Work Sans', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          }
+        },
+      },
+    }
+  </script>
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@300;400;500;600;700&display=swap');
+
+    body {
+      font-family: 'Work Sans', sans-serif;
+    }
+
+    h1, h2, h3, h4, .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .mobile-nav-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.2, 0, 0, 1), opacity 0.25s ease, padding 0.3s ease;
+      opacity: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    .mobile-nav-panel.open {
+      max-height: 700px;
+      opacity: 1;
+      padding-top: 1.25rem;
+      padding-bottom: 1.5rem;
+    }
+
+    .value-item {
+      transition: all 0.2s ease;
+    }
+
+    .value-item:hover {
+      background: white;
+      box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.08);
+      border-color: #d1d9e6;
+    }
+
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(0, 191, 165, 0.4); }
+      70% { box-shadow: 0 0 0 12px rgba(0, 191, 165, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 191, 165, 0); }
+    }
+
+    .pulse-ring {
+      animation: pulse-ring 2s ease-out infinite;
+    }
+  </style>
+</head>
+
+<body class="bg-background text-on-background overflow-x-hidden antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+<header id="main-header" class="fixed top-0 left-0 w-full z-50 bg-white shadow-sm border-b border-slate-200/60 transition-all duration-300">
+  <div class="w-full px-4 sm:px-12 h-[72px] flex items-center justify-between relative">
+    <a href="./home.html" class="text-2xl font-bold tracking-tight text-[#0A4A41] font-serif transition-colors flex items-center gap-2">SchoolHub <i class="fa-solid fa-graduation-cap text-base text-[#00bfa5]"></i></a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden lg:flex items-center gap-10 text-slate-600 text-sm font-semibold tracking-wide transition-colors">
+      <a href="./home.html" class="hover:text-[#0A4A41] transition pb-1">Home</a>
+      <a href="./schools.html" class="hover:text-[#0A4A41] transition pb-1">Schools</a>
+      <a href="./compare.html" class="hover:text-[#0A4A41] transition pb-1">Compare</a>
+      <a href="./about.html" class="hover:text-[#0A4A41] transition pb-1">About Us</a>
+      <a href="./contact-us.html" class="hover:text-[#0A4A41] transition pb-1">Contact Us</a>
+    </nav>
+
+    <div class="flex items-center gap-4">
+      <a href="./profile.html" class="w-9 h-9 rounded-full bg-[#0A4A41] text-white flex items-center justify-center text-sm font-bold shadow-sm hover:bg-[#00bfa5] transition-colors" title="Profile"><i class="fa-solid fa-user"></i></a>
+      <a href="./login.html" class="hidden sm:inline-block text-sm font-semibold text-slate-600 hover:text-[#0A4A41] transition-colors">Login</a>
+      <a href="./sign.html" class="bg-[#00bfa5] hover:bg-[#0A4A41] text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full shadow-sm transition-all transform hover:-translate-y-0.5">Sign Up</a>
+      <button id="menuToggle" class="lg:hidden text-[#0A4A41] text-2xl focus:outline-none transition-colors" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Panel -->
+  <div id="mobileNavPanel" class="mobile-nav-panel w-full px-6 border-t border-slate-100 lg:hidden transition-all bg-white">
+    <div class="flex flex-col space-y-4 text-sm font-medium text-slate-600">
+      <a href="./home.html" class="hover:text-[#0A4A41] transition">Home</a>
+      <a href="./schools.html" class="hover:text-[#0A4A41] transition">Schools</a>
+      <a href="./compare.html" class="hover:text-[#0A4A41] transition">Compare</a>
+      <a href="./about.html" class="hover:text-[#0A4A41] transition">About Us</a>
+      <a href="./contact-us.html" class="hover:text-[#0A4A41] transition">Contact Us</a>
+      <hr class="border-slate-100">
+      <a href="./login.html" class="text-slate-600 font-semibold pt-1">Login</a>
+    </div>
+  </div>
+</header>
+
+  <main class="pt-28 pb-16 flex-grow">
+    <!-- Hero Header Block -->
+    <section class="px-6 lg:px-10 max-w-7xl mx-auto mb-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <h1 class="text-4xl lg:text-5xl font-normal text-slate-900 tracking-tight mb-3">School Comparison Tool</h1>
+          <p class="text-slate-500 font-light text-base max-w-2xl leading-relaxed">
+            Make an informed choice for your child's future. Compare curriculum formats, core facilities, and total costs across top institutions side-by-side.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Comparison Table Layout Enclosure -->
+    <section class="px-6 lg:px-10 max-w-7xl mx-auto">
+      <div class="bg-white rounded-2xl border border-slate-100 shadow-xl overflow-x-auto comparison-scroll">
+        <div class="min-w-[1000px]">
+          
+          <!-- Table Header Rows: Identity Cards -->
+          <div class="grid grid-cols-3 border-b border-slate-100">
+            <div class="p-6 flex flex-col justify-end bg-slate-50/70">
+              <h3 class="text-lg font-bold text-slate-800 font-serif">Key Features</h3>
+              <p class="text-xs text-slate-400 mt-1">Comparing 3 selected institutions</p>
+            </div>
+            
+            <!-- School card 1 -->
+            <div class="p-6 border-l border-slate-100 group">
+              <div class="relative h-52 mb-4 overflow-hidden rounded-xl bg-slate-100">
+                <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="image/school-photo-1.jpg"/>
+                <span class="absolute top-3 right-3 bg-primary text-white text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md">Elite</span>
+              </div>
+              <h4 class="text-xl font-bold text-slate-900 font-serif">Harmony High</h4>
+              <div class="flex items-center gap-0.5 mt-1 text-secondary">
+                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="text-xs text-slate-400 font-medium ml-1.5">(124 reviews)</span>
+              </div>
+            </div>
+            
+            <!-- School card 2 -->
+            <div class="p-6 border-l border-slate-100 group">
+              <div class="relative h-52 mb-4 overflow-hidden rounded-xl bg-slate-100">
+                <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="image/school-photo-2.jpg"/>
+                <span class="absolute top-3 right-3 bg-[#0A4A41]/10 text-primary text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md">International</span>
+              </div>
+              <h4 class="text-xl font-bold text-slate-900 font-serif">World Harmony</h4>
+              <div class="flex items-center gap-0.5 mt-1 text-secondary">
+                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-slate-300 text-sm">star</span>
+                <span class="text-xs text-slate-400 font-medium ml-1.5">(89 reviews)</span>
+              </div>
+            </div>
+            
+            <!-- School card 3 (Empty State Slots) -->
+            <!-- <div class="p-6 border-l border-slate-100 group">
+              <div class="relative h-44 mb-4 overflow-hidden rounded-xl bg-slate-50 flex flex-col items-center justify-center border-2 border-dashed border-slate-200 hover:bg-slate-100/50 transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-slate-400 text-3xl mb-1">add_circle</span>
+                <p class="text-xs font-semibold text-slate-400">Add School to Compare</p>
+              </div>
+              <h4 class="text-lg font-medium text-slate-300 italic font-serif">Empty slot</h4>
+            </div> -->
+          </div>
+
+          <!-- Feature Metric Row: Annual Fees -->
+          <div class="grid grid-cols-3 items-center bg-white hover:bg-slate-50/50 transition-colors">
+            <div class="p-6 font-semibold text-xs uppercase tracking-wider text-slate-500 flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-primary text-lg">payments</span>
+              Annual Fees
+            </div>
+            <div class="p-6 border-l border-slate-100">
+              <div class="text-xl font-bold text-primary font-serif">$18,500</div>
+              <div class="text-xs text-slate-400 mt-0.5">+ $2,000 Admission</div>
+            </div>
+            <div class="p-6 border-l border-slate-100">
+              <div class="text-xl font-bold text-slate-800 font-serif">$12,800</div>
+              <div class="text-xs text-slate-400 mt-0.5">+ $1,200 Admission</div>
+              <span class="inline-block mt-2 bg-secondary/10 text-teal-800 text-[9px] font-bold px-2 py-0.5 rounded border border-secondary/20 uppercase tracking-wide">Best Value</span>
+            </div>
+          </div>
+
+          <!-- Feature Metric Row: Curriculum -->
+          <div class="grid grid-cols-3 items-center border-t border-slate-100 bg-white hover:bg-slate-50/50 transition-colors">
+            <div class="p-6 font-semibold text-xs uppercase tracking-wider text-slate-500 flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-primary text-lg">menu_book</span>
+              Curriculum
+            </div>
+            <div class="p-6 border-l border-slate-100">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="bg-slate-100 text-slate-700 px-3 py-1 rounded-full text-xs font-medium">IB Diploma</span>
+                <span class="bg-slate-100 text-slate-700 px-3 py-1 rounded-full text-xs font-medium">IGCSE</span>
+              </div>
+            </div>
+            <div class="p-6 border-l border-slate-100">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="bg-slate-100 text-slate-700 px-3 py-1 rounded-full text-xs font-medium">American AP</span>
+                <span class="bg-slate-100 text-slate-700 px-3 py-1 rounded-full text-xs font-medium">Common Core</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature Metric Row: Facilities -->
+          <div class="grid grid-cols-3 items-start border-t border-slate-100 bg-white hover:bg-slate-50/50 transition-colors">
+            <div class="p-6 font-semibold text-xs uppercase tracking-wider text-slate-500 flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-primary text-lg">apartment</span>
+              Facilities
+            </div>
+            <div class="p-6 border-l border-slate-100">
+              <ul class="space-y-2.5 text-sm text-slate-600">
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-emerald-600 text-sm font-bold">check_circle</span>
+                  Olympic Swimming Pool
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-emerald-600 text-sm font-bold">check_circle</span>
+                  Robotics & AI Labs
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-emerald-600 text-sm font-bold">check_circle</span>
+                  400-seat Theater
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-emerald-600 text-sm font-bold">check_circle</span>
+                  Full Boarding House
+                </li>
+              </ul>
+            </div>
+            <div class="p-6 border-l border-slate-100">
+              <ul class="space-y-2.5 text-sm text-slate-600">
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-emerald-600 text-sm font-bold">check_circle</span>
+                  Themed Playgrounds
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-emerald-600 text-sm font-bold">check_circle</span>
+                  Digital Art Studio
+                </li>
+                <li class="flex items-center gap-2 text-slate-400 line-through">
+                  <span class="material-symbols-outlined text-slate-300 text-sm">cancel</span>
+                  No Swimming Pool
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-emerald-600 text-sm font-bold">check_circle</span>
+                  Day Care Services
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Dashboard Insights Section -->
+    <section class="mt-16 px-6 lg:px-10 max-w-7xl mx-auto">
+      <h2 class="text-2xl font-bold text-slate-900 font-serif mb-6">Comparison Insights</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Card 1: Emerald Premium Focus -->
+        <div class="bg-primary text-white p-6 rounded-2xl flex flex-col justify-between overflow-hidden relative shadow-md">
+          <div class="z-10">
+            <span class="material-symbols-outlined text-secondary text-3xl mb-3">insights</span>
+            <h4 class="text-xl font-bold mb-2 font-serif">Academic Edge</h4>
+            <p class="text-sm opacity-90 font-light leading-relaxed">Harmony High leads in STEM achievement with a 98% Ivy League placement rate over the last 3 years.</p>
+          </div>
+          <div class="absolute -right-10 -bottom-10 opacity-10 rotate-12 pointer-events-none">
+            <span class="material-symbols-outlined" style="font-size: 160px;">workspace_premium</span>
+          </div>
+        </div>
+        
+        <!-- Card 2 -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+          <span class="material-symbols-outlined text-secondary text-3xl mb-3">savings</span>
+          <h4 class="text-xl font-bold text-slate-900 font-serif mb-2">Cost Projection</h4>
+          <p class="text-sm text-slate-500 font-light leading-relaxed">Choosing World Harmony saves approximately $28,400 over a standard 5-year secondary enrollment.</p>
+          <a class="inline-flex items-center gap-1 text-primary text-xs font-bold uppercase tracking-wider mt-5 hover:underline" href="#">
+            View Fee Breakdown <span class="material-symbols-outlined text-xs">arrow_forward</span>
+          </a>
+        </div>
+        
+        <!-- Card 3 -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+          <span class="material-symbols-outlined text-primary text-3xl mb-3">diversity_3</span>
+          <h4 class="text-xl font-bold text-slate-900 font-serif mb-2">Global Community</h4>
+          <p class="text-sm text-slate-500 font-light leading-relaxed">World Harmony features 42 different nationalities, offering a thoroughly rich social environment.</p>
+          <div class="flex -space-x-2 mt-5">
+            <div class="w-8 h-8 rounded-full border-2 border-white bg-slate-200"></div>
+            <div class="w-8 h-8 rounded-full border-2 border-white bg-slate-300"></div>
+            <div class="w-8 h-8 rounded-full border-2 border-white bg-slate-400"></div>
+            <div class="w-8 h-8 rounded-full border-2 border-white bg-secondary text-white flex items-center justify-center text-[10px] font-bold">+39</div>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- Social Connect Layer Component -->
+    <!-- <section class="mt-16 max-w-3xl mx-auto px-6 text-center bg-white border border-slate-100 rounded-2xl p-8 shadow-sm">
+        <h3 class="text-xl font-bold text-slate-900 font-serif mb-2">Connect with our community</h3>
+        <p class="text-slate-400 text-xs font-light mb-5">Stay updated with the latest in academic excellence.</p>
+        <div class="flex justify-center gap-4">
+            <a href="#" class="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200/60 flex items-center justify-center text-slate-600 hover:bg-secondary-container hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-lg">public</span>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200/60 flex items-center justify-center text-slate-600 hover:bg-secondary-container hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-lg">photo_camera</span>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200/60 flex items-center justify-center text-slate-600 hover:bg-secondary-container hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-lg">alternate_email</span>
+            </a>
+        </div>
+    </section> -->
+  </main>
+
+
+  <!-- Premium Integrated Dark Green Platform Footer Layer -->
+  <footer class="bg-[#0A4A41] text-white pt-24 pb-12 text-xs font-light relative overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(#00bfa5_1px,transparent_1px)] [background-size:16px_16px] opacity-5 pointer-events-none"></div>
+    <div class="w-full max-w-7xl mx-auto px-6 relative z-10 grid sm:grid-cols-2 lg:grid-cols-12 gap-12 xl:gap-16 pb-16 border-b border-white/10">
+      <div class="lg:col-span-4 space-y-5">
+        <h4 class="text-2xl font-normal font-serif tracking-wide text-white">SchoolHub</h4>
+        <p class="text-teal-100/75 leading-relaxed text-sm">Your trusted platform for discovering, comparing, and choosing the right school for your family — making school search simple, transparent, and stress-free.</p>
+        <div class="flex gap-2.5 pt-2">
+          <a href="#" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#00bfa5] hover:text-white transition duration-300"><i class="fa-brands fa-instagram text-sm"></i></a>
+          <a href="#" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#00bfa5] hover:text-white transition duration-300"><i class="fa-brands fa-twitter text-sm"></i></a>
+          <a href="#" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#00bfa5] hover:text-white transition duration-300"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+          <a href="#" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-[#00bfa5] hover:text-white transition duration-300"><i class="fa-brands fa-linkedin-in text-sm"></i></a>
+        </div>
+      </div>
+      <div class="lg:col-span-3 space-y-4">
+        <h4 class="text-sm uppercase font-bold tracking-widest text-emerald-400">Academic Paths</h4>
+        <ul class="space-y-3 text-teal-100/80 text-sm font-medium">
+          <li><a href="#" class="footer-link flex items-center gap-1.5"> Early Childhood Track</a></li>
+          <li><a href="#" class="footer-link flex items-center gap-1.5"> Elementary Milestones</a></li>
+          <li><a href="#" class="footer-link flex items-center gap-1.5"> Advanced Science Prep</a></li>
+          <li><a href="#" class="footer-link flex items-center gap-1.5"> Creative Fine Arts Track</a></li>
+        </ul>
+      </div>
+      <div class="lg:col-span-2 space-y-4">
+        <h4 class="text-sm uppercase font-bold tracking-widest text-emerald-400">Resources</h4>
+        <ul class="space-y-3 text-teal-100/80 text-sm font-medium">
+          <li><a href="#" class="footer-link">About System</a></li>
+          <li><a href="#" class="footer-link">Staff Directory</a></li>
+          <li><a href="#" class="footer-link">Admissions 2026</a></li>
+          <li><a href="#" class="footer-link">Parent Portal</a></li>
+        </ul>
+      </div>
+      <div class="lg:col-span-3 space-y-4">
+        <h4 class="text-sm uppercase font-bold tracking-widest text-emerald-400">Contact Office</h4>
+        <div class="space-y-3 text-teal-100/80 text-sm">
+          <p class="flex items-start gap-2.5 leading-relaxed"><i class="fa-solid fa-location-dot text-emerald-400 mt-1"></i><span>43 Raymouth Rd. Baltemoer, London 3910</span></p>
+          <p class="flex items-center gap-2.5"><i class="fa-solid fa-phone text-emerald-400"></i><span>+1(123)-456-7890</span></p>
+          <p class="flex items-center gap-2.5"><i class="fa-solid fa-envelope text-emerald-400"></i><span>info@mydomain.com</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="w-full max-w-7xl mx-auto px-6 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-teal-100/50 text-xs">
+      <p>Copyright ©2026 All rights reserved | Making school search simple for every family.</p>
+      <div class="flex gap-6"><a href="#" class="hover:text-white transition">Privacy Policy</a><a href="#" class="hover:text-white transition">Terms of Service</a></div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+    const menuToggle = document.getElementById('menuToggle');
+    const mobilePanel = document.getElementById('mobileNavPanel');
+    
+    if (menuToggle && mobilePanel) {
+        menuToggle.addEventListener('click', function() {
+            // Toggle the 'open' class
+            mobilePanel.classList.toggle('open');
+            
+            // Toggle the icon between bars and xmark
+            const icon = menuToggle.querySelector('i');
+            if (icon) {
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-xmark');
+            }
+        });
+    }
+});
+
+  </script>
+  
+</body>
+
+</html>

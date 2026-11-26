@@ -1,0 +1,114 @@
+* {
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+}
+
+:root {
+    --color-primary: #0A4A41;
+    --color-secondary: #00BFA5;
+    --color-tertiary: #08352E;
+    --color-neutral: #1E293B;
+}
+
+.login-page {
+    min-height: 97vh;
+    align-content: center;
+    justify-items: center;
+    background-color: gray;
+}
+
+.container {
+    background-color: white;
+    border-radius: 5px;
+    width: 600px;
+    padding: 10px;
+    box-shadow: 0 0 30px;
+    margin: 20px;
+}
+
+.form-control {
+    background-color: transparent;
+}
+
+.form-control:focus {
+    box-shadow: none;
+    background-color: transparent;
+    border-color: var(--color-secondary);
+}
+
+.form-check-input:focus {
+    box-shadow: none;
+}
+
+.rem-for {
+    display: flex;
+    justify-content: space-between;
+    margin-left: 30px;
+    margin-right: 30px;
+    color: var(--color-secondary);
+}
+
+.btn {
+    display: flex;
+    justify-content: center;
+    margin: 20px;
+    padding: 10px;
+    background-color: var(--color-secondary);
+    border: var(--color-secondary);
+    color: white;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn:hover {
+    background-color: var(--color-primary);
+    border: var(--color-primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(10, 74, 65, 0.15);
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-secondary);
+}
+
+.input-box {
+    position: relative;
+    width: 100%;
+}
+
+.input-box i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 18px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 14px 16px 14px 48px;
+    border: 1px solid #94a3b8;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+}
+
+.input-box input::placeholder {
+    color: #94a3b8;
+}
+
+.log-note {
+    justify-content: center;
+    display: flex;
+
+}
+
+.con-pass {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
